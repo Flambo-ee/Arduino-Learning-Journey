@@ -1,3 +1,22 @@
+# Lesson 08: Light-Controlled Servo Motor (Photoresistor) ⚙️
+A practical project demonstrating how to measure ambient light intensity using a photoresistor (LDR) in a voltage divider circuit and dynamically map the analog reading to control the angular position of a servo motor via the `Servo.h` library.
+
+## 🛠️ Components Used
+- Arduino Uno
+- Breadboard
+- Micro Servo Motor (SG90)
+- Photoresistor (LDR)
+- Resistor (for voltage divider)
+- Jumper Wires
+
+## 💡 Logic & Setup
+- **Servo Library Integration:** Included `<Servo.h>` and initialized a servo object (`myserv`) attached to pin `10` via `myserv.attach(servoPin)`.
+- **Light-to-Angle Conversion:** Read raw 10-bit analog voltage values (`0` to `1023`) from the photoresistor voltage divider on analog pin `A5` using `analogRead(readPin)` and mapped them proportionally into angular degrees (`0°` to `180°`) via `phase = (180.0 / 1023.0) * vo`.
+- **Real-Time Positioning & Telemetry:** Applied `myserv.write(phase)` to adjust the servo shaft angle dynamically in response to light changes while monitoring the output angle (`phase`) on the Serial Monitor at `9600` baud.
+
+## 🎥 Physical Demonstration
+
+---
 # Lesson 07: Dimmable LED Control with Dual Push Buttons 🔆🔘
 A practical project demonstrating how to control the brightness of an LED using Pulse Width Modulation (PWM) and two push buttons—one to incrementally increase brightness and the other to dim it down.
 
