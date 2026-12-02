@@ -1,3 +1,22 @@
+# Lesson 10: Tilt Switch Sensor (Orientation Detection) 📐💡
+A practical project demonstrating how to detect physical tilt or orientation changes using a ball tilt switch sensor and trigger an LED indicator based on its digital state.
+
+## 🛠️ Components Used
+- Arduino Uno
+- Breadboard
+- Tilt Switch Sensor (SW-520D)
+- 1 LED
+- 1 Resistor (220Ω for LED current limiting)
+- Jumper Wires
+  
+## 💡 Logic & Setup
+- Digital Input Configuration: Configured analog pin A5 as a digital input (pinMode(tiltPin, INPUT)) to read the open/closed state of the tilt switch via digitalRead(tiltPin).
+- Conditional LED Control: Evaluated the sensor reading (tiltVal) using conditional if statements to turn the LED on digital pin 4 HIGH when tilted (tiltVal == 1) and LOW when upright (tiltVal == 0).
+- Serial Monitoring: Printed the real-time binary state (0 or 1) to the Serial Monitor at 9600 baud to verify sensor responsiveness during physical movement.
+  
+## 🎥 Physical Demonstration
+
+---
 # Lesson 09: Joystick-Controlled Servo Motor with LED Zone Indicators 🕹️⚙️
 A practical project demonstrating how to control the angular position of a micro servo motor using the X-axis of an analog joystick while triggering three LEDs (Green, Yellow, and Red) as visual indicators for specific angle ranges.
 
