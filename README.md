@@ -1,3 +1,24 @@
+#Lesson 09: Joystick-Controlled Servo Motor with LED Zone Indicators 🕹️⚙️
+A practical project demonstrating how to control the angular position of a micro servo motor using the X-axis of an analog joystick while triggering three LEDs (Green, Yellow, and Red) as visual indicators for specific angle ranges.
+
+##🛠️ Components Used
+- Arduino Uno
+- Breadboard
+- Micro Servo Motor (SG90)
+- Dual-Axis XY Joystick Module
+- 3 LEDs (Green, Yellow, Red)
+- 3 Resistors (220Ω for LED current limiting)
+- Jumper Wires
+  
+##💡 Logic & Setup
+- Servo Library Integration: Included <Servo.h> and attached a servo object (myserv) to analog pin A2 via myserv.attach(servoPin).
+- Analog-to-Angle Mapping: Read raw 10-bit analog values (0 to 1023) from the joystick's X-axis on pin A4 via analogRead(VRxPin) and mapped them proportionally into angular degrees (0° to 180°) using xphase = (180.0 / 1023.0) * VRxVal.
+- Conditional Zone Indicators: Evaluated xphase using if statements to activate the corresponding status LED on digital pins 11 (Green: 88°–120°), 12 (Yellow: 121°–150°), and 13 (Red: 151°–180°) while explicitly setting the remaining LEDs to LOW.
+- Real-Time Positioning & Telemetry: Sent the calculated angle to the servo motor via myserv.write(xphase) and printed xphase to the Serial Monitor at 9600 baud for live angle monitoring.
+  
+##🎥 Physical Demonstration
+
+---
 # Lesson 08: Light-Controlled Servo Motor (Photoresistor) ⚙️
 A practical project demonstrating how to measure ambient light intensity using a photoresistor (LDR) in a voltage divider circuit and dynamically map the analog reading to control the angular position of a servo motor via the `Servo.h` library.
 
