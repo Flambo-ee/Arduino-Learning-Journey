@@ -10,9 +10,9 @@ Servo myserv;
 void setup() {
 Serial.begin(9600);
 myserv.attach(servoPin);
-pinMode(redPin,13);
-pinMode(yellowPin,12);
-pinMode(greenPin,11);
+pinMode(redPin,OUTPUT);
+pinMode(yellowPin,OUTPUT);
+pinMode(greenPin,OUTPUT);
 
 }
 
