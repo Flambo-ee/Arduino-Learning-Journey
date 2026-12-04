@@ -1,3 +1,22 @@
+# Lesson 11: DC Motor Control (L293D H-Bridge & PWM) ⚙️⚡
+A practical hardware project demonstrating how to safely drive a DC motor using an external power source and an L293D H-Bridge motor driver IC, while regulating its rotation direction and speed via PWM.
+
+## 🛠️ Components Used
+- Arduino Uno
+- Breadboard
+- L293D Motor Driver IC
+- DC Motor
+- 9V Battery (External Motor Supply via VIN)
+- Jumper Wires
+
+## 💡 Logic & Setup
+- Power Isolation & H-Bridge Wiring: Separated the high-current motor supply (`VCC2` on Pin 8 connected to `VIN`) from the 5V logic supply (`VCC1` on Pin 16) to protect the Arduino's voltage regulator from inrush current and Back-EMF.
+- Direction Control: Configured digital pins 7 (`direc1`) and 4 (`direc2`) as outputs with opposite logic states (`HIGH` and `LOW`) to set the H-Bridge polarity and drive the motor forward.
+- PWM Speed Regulation: Used `analogWrite(speedPin, 255)` on PWM pin 9 (connected to L293D Enable Pin 1) to run the motor at maximum duty cycle.
+
+🎥 Physical Demonstration
+
+---
 # Lesson 10: Tilt Switch Sensor (Orientation Detection) 📐💡
 A practical project demonstrating how to detect physical tilt or orientation changes using a ball tilt switch sensor and trigger an LED indicator based on its digital state.
 
