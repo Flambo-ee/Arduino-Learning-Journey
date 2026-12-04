@@ -1,3 +1,23 @@
+# Lesson 12: Joystick-Controlled DC Motor (Bidirectional Speed & Direction) 🕹️⚙️
+A practical hardware project demonstrating how to control both the rotation direction and variable speed of a DC motor proportionally using an analog dual-axis joystick module and an L293D H-Bridge driver.
+
+## 🛠️ Components Used
+- Arduino Uno
+- Breadboard
+- Dual-Axis Joystick Module (KY-023)
+- L293D Motor Driver IC
+- DC Motor
+- 9V Battery (External Motor Supply via VIN)
+- Jumper Wires
+
+## 💡 Logic & Setup
+- Analog Joystick Reading: Read the vertical axis (`VRyPin`) on analog pin `A5` (`0` to `1023`), using the center resting value (`512`) as the directional threshold.
+- Linear Speed Mapping: Derived two linear equations (`up = (255./512.) * VRyVal - 255.` and `down = -255./512. * VRyVal + 255.`) to scale the raw analog input proportionally into a `0–255` PWM duty cycle for both directions.
+- Bidirectional H-Bridge Control: Used conditional `if` statements (`VRyVal > 512` and `VRyVal <= 512`) to flip the logic states of `direc1` (Pin 7) and `direc2` (Pin 4) while outputting the mapped PWM speed to `speedPin` (Pin 9).
+
+## 🎥 Physical Demonstration
+
+---
 # Lesson 11: DC Motor Control (L293D H-Bridge & PWM) ⚙️⚡
 A practical hardware project demonstrating how to safely drive a DC motor using an external power source and an L293D H-Bridge motor driver IC, while regulating its rotation direction and speed via PWM.
 
@@ -14,7 +34,7 @@ A practical hardware project demonstrating how to safely drive a DC motor using 
 - Direction Control: Configured digital pins 7 (`direc1`) and 4 (`direc2`) as outputs with opposite logic states (`HIGH` and `LOW`) to set the H-Bridge polarity and drive the motor forward.
 - PWM Speed Regulation: Used `analogWrite(speedPin, 255)` on PWM pin 9 (connected to L293D Enable Pin 1) to run the motor at maximum duty cycle.
 
-🎥 Physical Demonstration
+## 🎥 Physical Demonstration
 
 ---
 # Lesson 10: Tilt Switch Sensor (Orientation Detection) 📐💡
