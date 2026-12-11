@@ -1,4 +1,21 @@
-# Lesson 11: Bidirectional DC Motor Speed & Direction Control with Push Buttons ⚙️🔘
+# Lesson 14: Alternating 8-LED Pattern with 74HC595 Shift Register 💡🔄
+A practical project demonstrating how to expand the Arduino's digital output capabilities using a 74HC595 serial-to-parallel shift register to control 8 LEDs with only 3 pins, creating an alternating bitwise inversion pattern.
+## 🛠️ Components Used
+- Arduino Uno
+- Breadboard
+- 74HC595 Shift Register IC
+- 8 LEDs
+- 8 Resistors (220Ω for LED current limiting)
+- Jumper Wires
+## 💡 Logic & Setup
+- Pin Expansion Architecture: Connected the 74HC595 shift register to the Arduino using three output control pins: data/inputPin (pin 12), latch (pin 11), and clock (pin 9).
+- Serial-to-Parallel Transmission: Pulled the latch pin LOW, used shiftOut(inputPin, clock, LSBFIRST, myData) to serially load the 8-bit binary pattern (0b10101010) into the register, and toggled the latch pin HIGH to update all 8 LEDs simultaneously.
+- Bitwise Inversion Logic: Alternated the active and inactive LEDs on every cycle by subtracting the current byte value from 255 (myData = 255 - myData), effectively flipping all 8 bits (1s to 0s and 0s to 1s).
+- Pacing & Telemetry: Added a delay(400) to regulate the switching speed and printed the updated binary state via Serial.println(myData, BIN) at 9600 baud for real-time verification.
+## 🎥 Physical Demonstration
+
+---
+# Lesson 13: Bidirectional DC Motor Speed & Direction Control with Push Buttons ⚙️🔘
 A practical project demonstrating how to control both the rotational speed and direction of a DC motor using an L293D motor driver (H-Bridge), Pulse Width Modulation (PWM), and two push buttons with internal pull-up resistors.
 ## 🛠️ Components Used
 - Arduino Uno
