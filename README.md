@@ -1,3 +1,21 @@
+# Lesson 11: Bidirectional DC Motor Speed & Direction Control with Push Buttons ⚙️🔘
+A practical project demonstrating how to control both the rotational speed and direction of a DC motor using an L293D motor driver (H-Bridge), Pulse Width Modulation (PWM), and two push buttons with internal pull-up resistors.
+## 🛠️ Components Used
+- Arduino Uno
+- Breadboard
+- DC Motor
+- L293D Motor Driver IC (H-Bridge)
+- 2 Push Buttons
+- External Power Supply / Battery Pack (for motor power)
+- Jumper Wires
+## 💡 Logic & Setup
+- Internal Pull-Up Configuration: Configured button1 (pin 3) and button2 (pin 2) as inputs with internal pull-up resistors enabled via digitalWrite(buttonPin, HIGH), reading LOW (0) when pressed.
+- Bidirectional Speed Control: Adjusted the signed speed variable Mspeed (-255 to 255) in increments of 10 per button press, clamping the upper and lower boundaries to prevent PWM overflow.
+- H-Bridge Direction & Braking Logic: Evaluated the sign of Mspeed to set the L293D direction pins (direc1 on pin 7 and direc2 on pin 4) for forward rotation (Mspeed > 0), reverse rotation (Mspeed < 0), or active stop/braking (Mspeed == 0) while outputting the magnitude via analogWrite(speedPin, abs(Mspeed)).
+- Serial Monitoring & Pacing: Printed real-time Mspeed telemetry to the Serial Monitor at 9600 baud alongside a delay(100) during button presses to regulate acceleration and deceleration rates.
+## 🎥 Physical Demonstration
+
+---
 # Lesson 12: Joystick-Controlled DC Motor (Bidirectional Speed & Direction) 🕹️⚙️
 A practical hardware project demonstrating how to control both the rotation direction and variable speed of a DC motor proportionally using an analog dual-axis joystick module and an L293D H-Bridge driver.
 
